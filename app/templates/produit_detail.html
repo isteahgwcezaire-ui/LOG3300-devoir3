@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail du produit{% endblock %}
+
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-3">{{ object.titre }}</h2>
+    <p class="mb-4">{{ object.description }}</p>
+    <div class="row mb-4">
+        <div class="col-sm-6">
+            <p><strong>Quantité :</strong> {{ object.quantite }}</p>
+        </div>
+        <div class="col-sm-6">
+            <p><strong>Disponible :</strong> {{ object.disponible }}</p>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'produit_list' %}" class="btn btn-secondary">Retour à la liste</a>
+        {% if user.is_authenticated and user == object.proprietaire %}
+            <a href="{% url 'produit_update' object.pk %}" class="btn btn-warning">Modifier</a>
+            <a href="{% url 'produit_delete' object.pk %}" class="btn btn-danger">Supprimer</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

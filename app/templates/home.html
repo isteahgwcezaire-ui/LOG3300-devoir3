@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+<div class="py-4">
+    <div class="p-4 bg-white rounded shadow-sm">
+        <h1 class="mb-4">Bienvenue sur votre application</h1>
+        {% if user.is_authenticated %}
+            <p class="lead">Bonjour <strong>{{ user.username }}</strong></p>
+            <div class="mt-4">
+                <a href="{% url 'produit_list' %}" class="btn btn-primary me-2">Voir tous les produits</a>
+                <a href="{% url 'produit_create' %}" class="btn btn-success me-2">Ajouter un produit</a>
+            </div>
+        {% else %}
+            <p class="mb-4">Pour gérer des produits, connectez-vous ou créez un compte.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary me-2">Se connecter</a>
+            <a href="{% url 'signup' %}" class="btn btn-success">S'inscrire</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

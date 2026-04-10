@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Formulaire produit{% endblock %}
+
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-4">Formulaire Produit</h2>
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <div class="col-12"> {{ form.titre.label_tag }} {{ form.titre }} </div>
+        <div class="col-12"> {{ form.description.label_tag }} {{ form.description }} </div>
+        <div class="col-md-6"> {{ form.quantite.label_tag }} {{ form.quantite }} </div>
+        <div class="col-md-6"> {{ form.disponible.label_tag }} {{ form.disponible }} </div>
+        <div class="col-12 mt-3">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{% url 'produit_list' %}" class="btn btn-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
